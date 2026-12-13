@@ -54,12 +54,29 @@ async function googleTranslate(text,lang){
   if(!out)throw new Error('번역 결과가 비어 있습니다.'); return {text:out,roman};
 }
 function stripMarks(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase()}
-const known={en:{hello:'헬로',hi:'하이','how are you':'하우 아 유','thank you':'땡큐',thanks:'땡스',welcome:'웰컴',goodbye:'굿바이',yes:'예스',no:'노',love:'러브',friend:'프렌드'},fr:{bonjour:'봉주르',salut:'살뤼',merci:'메르시',oui:'위',non:'농',amour:'아무르',bienvenue:'비앙브뉘'},id:{halo:'할로',terima:'뜨리마',kasih:'까시',selamat:'슬라맛',pagi:'빠기',siang:'시앙',malam:'말람',cinta:'찐따',sampai:'삼빠이',jumpa:'줌빠'}};
+const known={en:{hello:'헬로',hi:'하이','how are you':'하우 아 유','thank you':'땡큐',thank:'땡크',thanks:'땡스',welcome:'웰컴',goodbye:'굿바이',yes:'예스',no:'노',love:'러브',baby:'베이비',honey:'허니',you:'유',friend:'프렌드'},fr:{bonjour:'봉주르',salut:'살뤼',merci:'메르시',oui:'위',non:'농',amour:'아무르',bienvenue:'비앙브뉘',jadore:'자도르',bebe:'베베',je:'즈',taime:'템',cherie:'셰리'},id:{halo:'할로',terima:'뜨리마',kasih:'까시',selamat:'슬라맛',pagi:'빠기',siang:'시앙',malam:'말람',cinta:'친타',sampai:'삼파이',jumpa:'줌파',aku:'아쿠',kamu:'카무',mencintaimu:'먼친타이무',sayang:'사양'}};
 const jpMap={kya:'캬',kyu:'큐',kyo:'쿄',sha:'샤',shu:'슈',sho:'쇼',cha:'차',chu:'추',cho:'초',nya:'냐',nyu:'뉴',nyo:'뇨',rya:'랴',ryu:'류',ryo:'료',shi:'시',chi:'치',tsu:'츠',fu:'후',ji:'지',ja:'자',ju:'주',jo:'조',ka:'카',ki:'키',ku:'쿠',ke:'케',ko:'코',sa:'사',su:'스',se:'세',so:'소',ta:'타',te:'테',to:'토',na:'나',ni:'니',nu:'누',ne:'네',no:'노',ha:'하',hi:'히',he:'헤',ho:'호',ma:'마',mi:'미',mu:'무',me:'메',mo:'모',ya:'야',yu:'유',yo:'요',ra:'라',ri:'리',ru:'루',re:'레',ro:'로',wa:'와',wo:'오',ga:'가',gi:'기',gu:'구',ge:'게',go:'고',za:'자',zu:'즈',ze:'제',zo:'조',da:'다',de:'데',do:'도',ba:'바',bi:'비',bu:'부',be:'베',bo:'보',pa:'파',pi:'피',pu:'푸',pe:'페',po:'포',a:'아',i:'이',u:'우',e:'에',o:'오',n:'ㄴ'};
-const pyMap={ni:'니',hao:'하오',wo:'워',shi:'스',jie:'지에',xie:'시에',zai:'짜이',jian:'지엔',ma:'마',de:'더',bu:'부',shi2:'스',zhong:'중',guo:'궈',ren:'런',ai:'아이',hen:'헌',gao:'가오',xing:'싱',ming:'밍',tian:'티엔',qi:'치',qing:'칭',dui:'뚜이',xiao:'샤오',peng:'펑',you:'요우',da:'다',jia:'지아',le:'러',kan:'칸',xin:'신',fu:'푸',zhu:'주',sheng:'성',ri:'르',yue:'위에',er:'얼',san:'싼',si:'쓰',wu:'우',liu:'리우',qi2:'치',ba:'바',jiu:'지우',wan:'완',zao:'짜오',an:'안'};
+const pyMap={baobei:'바오베이',bao:'바오',bei:'베이',ni:'니',hao:'하오',wo:'워',shi:'스',jie:'지에',xie:'시에',xiexie:'시에시에',zai:'짜이',jian:'지엔',ma:'마',de:'더',bu:'부',zhong:'중',guo:'궈',ren:'런',ai:'아이',hen:'헌',gao:'가오',xing:'싱',ming:'밍',tian:'티엔',qi:'치',qing:'칭',dui:'뚜이',xiao:'샤오',peng:'펑',you:'요우',da:'다',jia:'지아',le:'러',kan:'칸',xin:'신',fu:'푸',zhu:'주',sheng:'성',ri:'르',yue:'위에',er:'얼',san:'싼',si:'쓰',wu:'우',liu:'리우',ba:'바',jiu:'지우',wan:'완',zao:'짜오',an:'안'};
 const completeJamo={ㄱ:'그',ㄴ:'느',ㄷ:'드',ㄹ:'르',ㅁ:'므',ㅂ:'브',ㅅ:'스',ㅇ:'응',ㅈ:'즈',ㅊ:'츠',ㅋ:'크',ㅌ:'트',ㅍ:'프',ㅎ:'흐',ㅏ:'아',ㅐ:'애',ㅑ:'야',ㅒ:'얘',ㅓ:'어',ㅔ:'에',ㅕ:'여',ㅖ:'예',ㅗ:'오',ㅘ:'와',ㅙ:'왜',ㅚ:'외',ㅛ:'요',ㅜ:'우',ㅝ:'워',ㅞ:'웨',ㅟ:'위',ㅠ:'유',ㅡ:'으',ㅢ:'의',ㅣ:'이'};
 const letterHangul={a:'아',b:'브',c:'크',d:'드',e:'에',f:'프',g:'그',h:'흐',i:'이',j:'즈',k:'크',l:'르',m:'므',n:'느',o:'오',p:'프',q:'큐',r:'르',s:'스',t:'트',u:'우',v:'브',w:'우',x:'엑스',y:'이',z:'즈'};
-const commonWords={hello:'헬로',hi:'하이',i:'아이',love:'러브',you:'유',bonjour:'봉주르',je:'쥬',taime:'뗌',salut:'살뤼',halo:'할로',aku:'아꾸',cinta:'찐따',kamu:'까무',mencintaimu:'먼찐따이무',sayang:'사양'};
+const commonWords={hello:'헬로',hi:'하이',i:'아이',love:'러브',you:'유',baby:'베이비',honey:'허니',thank:'땡크',bonjour:'봉주르',je:'즈',taime:'템',jadore:'자도르',bebe:'베베',cherie:'셰리',halo:'할로',aku:'아쿠',cinta:'친타',kamu:'카무',mencintaimu:'먼친타이무',sayang:'사양',aishiteru:'아이시테루'};
+const onset={b:'ㅂ',p:'ㅍ',m:'ㅁ',f:'ㅍ',d:'ㄷ',t:'ㅌ',n:'ㄴ',l:'ㄹ',r:'ㄹ',g:'ㄱ',k:'ㅋ',q:'ㅋ',h:'ㅎ',s:'ㅅ',z:'ㅈ',j:'ㅈ',c:'ㅊ',v:'ㅂ',w:'ㅇ',y:'ㅇ',x:'ㅅ'};
+const vowel={a:'ㅏ',e:'ㅔ',i:'ㅣ',o:'ㅗ',u:'ㅜ',ae:'ㅐ',ai:'ㅐ',ay:'ㅔ',ei:'ㅔ',ey:'ㅔ',ea:'ㅣ',ee:'ㅣ',oo:'ㅜ',ou:'ㅜ',oi:'ㅚ',au:'ㅏ',eo:'ㅓ',eu:'ㅡ',ya:'ㅑ',ye:'ㅖ',yo:'ㅛ',yu:'ㅠ',wa:'ㅘ',we:'ㅞ',wi:'ㅟ',wo:'ㅝ'};
+const finalJamo={n:'ㄴ',m:'ㅁ',ng:'ㅇ',l:'ㄹ',r:'ㄹ',k:'ㄱ',g:'ㄱ',t:'ㅅ',d:'ㄷ',p:'ㅂ',b:'ㅂ'};
+const choseong='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',jungseong='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',jongseong=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function syllable(c,v,f=''){const ci=choseong.indexOf(c||'ㅇ'),vi=jungseong.indexOf(v),fi=jongseong.indexOf(f);return ci<0||vi<0?((c||'')+(v||'')):String.fromCharCode(0xAC00+(ci*21+vi)*28+Math.max(0,fi))}
+function combineRomanWord(word){
+  let s=word.toLowerCase(),out='',i=0;
+  while(i<s.length){
+    let c='',rawC='';
+    if(s.slice(i,i+2)==='sh'){c='ㅅ';rawC='s';i+=2}else if(s.slice(i,i+2)==='ch'){c='ㅊ';rawC='c';i+=2}else if(s.slice(i,i+2)==='th'){c='ㄷ';rawC='d';i+=2}else if(onset[s[i]]){rawC=s[i];c=onset[s[i]];i++}
+    let vk='';for(const n of [2,1]){const part=s.slice(i,i+n);if(vowel[part]){vk=part;i+=n;break}}
+    if(vk){let f='';for(const n of [2,1]){const part=s.slice(i,i+n),next=s[i+n];if(finalJamo[part]&&(!next||!vowel[next])){f=finalJamo[part];i+=n;break}}out+=syllable(c||'ㅇ',vowel[vk],f);continue}
+    if(c){if(finalJamo[rawC]&&out){const chars=Array.from(out),last=chars.pop(),code=last.charCodeAt(0),fi=jongseong.indexOf(finalJamo[rawC]);if(code>=0xAC00&&code<=0xD7A3&&(code-0xAC00)%28===0&&fi>0){chars.push(String.fromCharCode(code+fi));out=chars.join('');continue}}out+=completeJamo[c]||c;continue}
+    i++;
+  }
+  return finishHangul(out);
+}
 function finishHangul(value){
   return String(value||'').replace(/[ㄱ-ㅎㅏ-ㅣ]/g,ch=>completeJamo[ch]||'').replace(/[a-z]/gi,ch=>letterHangul[ch.toLowerCase()]||'').replace(/\s+/g,' ').trim();
 }
@@ -77,29 +94,37 @@ function romanToHangul(raw,lang){
   }
   if(lang==='zh-CN'){
     const s=stripMarks(raw).replace(/[1-5]/g,'').replace(/[^a-z\s]/g,' ').toLowerCase();
-    return finishHangul(s.split(/\s+/).filter(Boolean).map(w=>pyMap[w]||fallbackWord(w)).join(' '));
+    return finishHangul(s.split(/\s+/).filter(Boolean).map(w=>pyMap[w]||combineRomanWord(w)).join(' '));
   }
   if(lang==='en'){
     const s=stripMarks(raw).toLowerCase(); if(known.en[s])return known.en[s];
     const words=s.match(/[a-z]+|[^a-z]+/g)||[];
-    return finishHangul(words.map(w=>/^[a-z]+$/.test(w)?(commonWords[w]||fallbackWord(w)):w).join(''));
+    return finishHangul(words.map(w=>{
+      if(!/^[a-z]+$/.test(w))return w;
+      if(commonWords[w]||known.en[w])return commonWords[w]||known.en[w];
+      let x=w.replace(/tion/g,'shun').replace(/a([bcdfghjklmnpqrstvwxyz])e$/,'ay$1').replace(/oo/g,'u').replace(/ee|ea/g,'i').replace(/ay|ey/g,'ei');
+      return combineRomanWord(x);
+    }).join(''));
   }
   if(lang==='fr'||lang==='id'){
-    const s=stripMarks(raw).toLowerCase();
+    let s=stripMarks(raw).toLowerCase();
+    if(lang==='fr')s=s.replace(/j[’']adore/g,'jadore').replace(/t[’']aime/g,'taime');
     if(known[lang][s])return known[lang][s];
     return finishHangul((s.match(/[a-z]+|[^a-z]+/g)||[]).map(w=>{
       if(!/^[a-z]+$/.test(w))return w;
+      if(commonWords[w]||known[lang][w])return commonWords[w]||known[lang][w];
       let x=w;
-      if(lang==='fr')x=x.replace(/eaux?$/,'오').replace(/eau/g,'오').replace(/ou/g,'우').replace(/oi/g,'와').replace(/ch/g,'슈').replace(/j/g,'ㅈ').replace(/r/g,'ㄹ').replace(/u/g,'위').replace(/on/g,'옹').replace(/an|en/g,'앙').replace(/in/g,'앵').replace(/ph/g,'프').replace(/c(?=[eiy])/g,'ㅅ').replace(/c/g,'ㅋ').replace(/g(?=[eiy])/g,'ㅈ').replace(/g/g,'그').replace(/h/g,'').replace(/s$/,'').replace(/e$/,'');
-      else x=x.replace(/ng/g,'응').replace(/ny/g,'니').replace(/c/g,'ㅊ').replace(/j/g,'ㅈ').replace(/r/g,'ㄹ').replace(/u/g,'우').replace(/e/g,'에').replace(/a/g,'아').replace(/i/g,'이').replace(/o/g,'오').replace(/k/g,'ㅋ').replace(/g/g,'ㄱ').replace(/h/g,'ㅎ').replace(/m/g,'ㅁ').replace(/n/g,'ㄴ').replace(/p/g,'ㅍ').replace(/s/g,'ㅅ').replace(/t/g,'ㅌ').replace(/d/g,'ㄷ').replace(/b/g,'ㅂ').replace(/w/g,'우').replace(/y/g,'이').replace(/f/g,'ㅍ').replace(/v/g,'ㅂ');
-      return x;
+      if(lang==='fr'){
+        x=x.replace(/(?:ent|es|e|s|t|d|x|z)$/,'').replace(/eaux?|au/g,'o').replace(/ou/g,'u').replace(/oi/g,'wa').replace(/ch/g,'sh').replace(/ph/g,'f').replace(/gn/g,'ny').replace(/on/g,'ong').replace(/an|en/g,'ang').replace(/in|ain/g,'eng').replace(/ill/g,'y').replace(/h/g,'').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/g(?=[eiy])/g,'j');
+      }else x=x.replace(/ny/g,'ny');
+      return combineRomanWord(x);
     }).join(''));
   }
   return finishHangul(raw);
 }
 function pronounce(text,lang,roman=''){
   // Known common phrases keep their familiar Korean reading; otherwise use a lightweight romanization approximation.
-  const exact={en:{hello:'헬로.', 'hello.':'헬로.', 'how are you?':'하우 아 유?','i love you':'아이 러브 유','i love you.':'아이 러브 유.'},fr:{'bonjour.':'봉주르.','bonjour':'봉주르.',"je t'aime":'쥬 뗌',"je t’aime":'쥬 뗌'},id:{'halo.':'할로.','halo':'할로.','aku cinta kamu':'아꾸 찐따 까무','aku mencintaimu':'아꾸 먼찐따이무','sayang kamu':'사양 까무'}};
+  const exact={en:{hello:'헬로.', 'hello.':'헬로.', 'how are you?':'하우 아 유?','i love you':'아이 러브 유','i love you.':'아이 러브 유.'},fr:{'bonjour.':'봉주르.','bonjour':'봉주르.',"j'adore":'자도르',"j’adore":'자도르',"je t'aime":'즈 템',"je t’aime":'즈 템'},id:{'halo.':'할로.','halo':'할로.','aku cinta kamu':'아쿠 친타 카무','aku mencintaimu':'아쿠 먼친타이무','sayang kamu':'사양 카무'}};
   const norm=text.trim().toLowerCase(); if(exact[lang]&&exact[lang][norm])return exact[lang][norm];
   return romanToHangul((lang==='ja'||lang==='zh-CN')&&roman?roman:text,lang);
 }
