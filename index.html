@@ -146,9 +146,14 @@ async function translateAll(){
 }
 function speak(text,lang){
   if(!('speechSynthesis'in window)){statusEl.textContent='이 브라우저는 음성 재생 기능을 지원하지 않습니다.';return}
-  window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.88;
-  const voices=window.speechSynthesis.getVoices();const prefix=lang.toLowerCase().split('-')[0];const match=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(prefix));if(match)u.voice=match;
-  u.onerror=()=>{statusEl.textContent='음성을 재생할 수 없습니다. 기기에서 해당 언어 음성을 사용할 수 있는지 확인해주세요.'};window.speechSynthesis.speak(u);
+  const synth=window.speechSynthesis;
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.volume=1;u.pitch=1;u.rate=0.88;
+  const voices=synth.getVoices(),prefix=lang.toLowerCase().split('-')[0];
+  const localVoice=voices.find(v=>v.localService===true&&v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.localService===true&&v.lang.toLowerCase().startsWith(prefix));
+  if(localVoice)u.voice=localVoice;
+  u.onerror=()=>{statusEl.textContent='음성을 재생할 수 없습니다. 크롬 앱으로 열거나 기기 미디어 음량·음성 설정을 확인해주세요.'};
+  const play=()=>{if(synth.paused)synth.resume();synth.speak(u)};
+  if(synth.speaking||synth.pending){synth.cancel();setTimeout(play,60)}else play();
 }
 </script>
 </body>
